@@ -15,3 +15,9 @@ export function GreetMultiple({ greet, who }: { greet: string; who: string }) {
     </>
   );
 }
+
+export function WithEffect({ onCleanup }: { onCleanup: () => void }) {
+  React.useEffect(() => onCleanup, [onCleanup]);
+
+  return <>with effect</>;
+}
