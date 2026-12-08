@@ -1,9 +1,9 @@
+import { render } from '@ember/test-helpers';
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render } from '@ember/test-helpers';
 
-import { makeRenderable } from '#src/index.ts';
 import { Greet, GreetMultiple, HelloWorld } from '#react/hello-world.tsx';
+import { makeRenderable } from '#src/index.ts';
 
 module('makeRenderable', function (hooks) {
   setupRenderingTest(hooks);
