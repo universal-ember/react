@@ -1,14 +1,14 @@
 {
   "solution": {
     "@universal-ember/react": {
-      "impact": "minor",
-      "oldVersion": "0.0.1",
-      "newVersion": "0.1.0",
+      "impact": "patch",
+      "oldVersion": "0.1.0",
+      "newVersion": "0.1.1",
       "tagName": "latest",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Appears in changelog section :bug: Bug Fix"
         },
         {
           "impact": "patch",
@@ -18,5 +18,5 @@
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2025-07-22)\n\n* @universal-ember/react 0.1.0 (minor)\n\n#### :rocket: Enhancement\n* `@universal-ember/react`\n  * [#4](https://github.com/universal-ember/react/pull/4) Add more testing and usage information ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n\n#### :house: Internal\n* `@universal-ember/react`\n  * [#2](https://github.com/universal-ember/react/pull/2) Release plan ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n\n#### Committers: 1\n- [@NullVoxPopuli](https://github.com/NullVoxPopuli)\n"
+  "description": "## Release (2026-12-08)\n\n* @universal-ember/react 0.1.1 (patch)\n\n#### :bug: Bug Fix\n* `@universal-ember/react`\n  * [#6](https://github.com/universal-ember/react/pull/6) fix: unmount the React root when the mount modifier is destroyed ([@donaldsonjulia](https://github.com/donaldsonjulia))\n\n#### :house: Internal\n* `@universal-ember/react`\n  * [#8](https://github.com/universal-ember/react/pull/8) Fix tests and installs after re-rolling the lockfile ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#7](https://github.com/universal-ember/react/pull/7) Update release-plan ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n\n#### Committers: 2\n- Julia Donaldson ([@donaldsonjulia](https://github.com/donaldsonjulia))\n- [@NullVoxPopuli](https://github.com/NullVoxPopuli)\n"
 }
