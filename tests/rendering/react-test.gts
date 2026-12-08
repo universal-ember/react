@@ -1,9 +1,19 @@
-import { render } from '@ember/test-helpers';
+import { tracked } from '@glimmer/tracking';
+import { render, rerender } from '@ember/test-helpers';
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 
-import { Greet, GreetMultiple, HelloWorld } from '#react/hello-world.tsx';
+import {
+  Greet,
+  GreetMultiple,
+  HelloWorld,
+  WithEffect,
+} from '#react/hello-world.tsx';
 import { makeRenderable } from '#src/index.ts';
+
+class State {
+  @tracked show = true;
+}
 
 module('makeRenderable', function (hooks) {
   setupRenderingTest(hooks);
@@ -60,5 +70,28 @@ module('makeRenderable', function (hooks) {
     );
 
     assert.dom().hasText('2, 56');
+  });
+
+  test('unmounts the react root when removed from the DOM', async function (assert) {
+    const Effect = makeRenderable(WithEffect);
+    const state = new State();
+    const onCleanup = () => assert.step('cleanup');
+
+    await render(
+      <template>
+        {{#if state.show}}
+          <Effect @onCleanup={{onCleanup}} />
+        {{/if}}
+      </template>,
+    );
+
+    assert.dom().hasText('with effect');
+    assert.verifySteps([]);
+
+    state.show = false;
+    await rerender();
+
+    assert.dom().hasNoText();
+    assert.verifySteps(['cleanup']);
   });
 });

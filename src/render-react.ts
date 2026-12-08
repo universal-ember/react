@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
 import { setComponentTemplate } from '@ember/component';
+import { registerDestructor } from '@ember/destroyable';
 import { getOwner, setOwner } from '@ember/owner';
 import { precompileTemplate } from '@ember/template-compilation';
 import { waitForPromise } from '@ember/test-waiters';
@@ -62,7 +63,14 @@ class mount extends Modifier<{
     element: HTMLDivElement,
     [component, props]: [React.Component | React.FC, Record<string, unknown>],
   ) {
-    this.#root ||= createRoot(element);
+    if (!this.#root) {
+      this.#root = createRoot(element);
+      /**
+       * ember-modifier@4 does not call `willDestroy` on class-based modifiers;
+       * only destructors registered via `registerDestructor` run on teardown.
+       */
+      registerDestructor(this, () => this.#root?.unmount());
+    }
 
     const toRender = React.createElement(component as any, props);
 
@@ -93,9 +101,5 @@ class mount extends Modifier<{
         });
       })(),
     );
-  }
-
-  willDestroy() {
-    this.#root?.unmount();
   }
 }
