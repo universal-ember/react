@@ -98,7 +98,7 @@
     "qunit-dom": "^3.4.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "release-plan": "^0.16.0",
+    "release-plan": "^0.20.1",
     "rollup": "^4.22.5",
     "testem": "^3.15.1",
     "typescript": "~5.8.3",
