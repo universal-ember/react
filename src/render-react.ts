@@ -1,13 +1,15 @@
+import Component from '@glimmer/component';
+import { setComponentTemplate } from '@ember/component';
+import { getOwner, setOwner } from '@ember/owner';
 import { precompileTemplate } from '@ember/template-compilation';
 import { waitForPromise } from '@ember/test-waiters';
-import { setComponentTemplate } from '@ember/component';
+import { isTesting, macroCondition } from '@embroider/macros';
+
 import Modifier from 'ember-modifier';
-import type { ComponentLike } from '@glint/template';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import Component from '@glimmer/component';
-import { macroCondition, isTesting } from '@embroider/macros';
-import { setOwner, getOwner } from '@ember/owner';
+
+import type { ComponentLike } from '@glint/template';
 
 interface Signature<Props> {
   Args: {
@@ -18,8 +20,7 @@ interface Signature<Props> {
 
 export function makeRenderable<
   ReactComponentType extends
-    | React.Component<Props, any, any>
-    | React.FunctionComponent<Props>,
+    React.Component<Props, any, any> | React.FunctionComponent<Props>,
   Props = any,
 >(ReactComponent: ReactComponentType): ComponentLike<Signature<Props>> {
   class ReactRoot extends Component<Signature<Props>> {
@@ -34,6 +35,7 @@ export function makeRenderable<
       return props;
     }
   }
+
   return setComponentTemplate(
     /**
      * We *must* create an element to render in to.
@@ -63,6 +65,7 @@ class mount extends Modifier<{
     this.#root ||= createRoot(element);
 
     const toRender = React.createElement(component as any, props);
+
     /**
      * Subsequent re-renders will diff and replace contents as needed.
      */

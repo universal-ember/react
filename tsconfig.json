@@ -5,9 +5,6 @@
  */
 {
   "extends": "@ember/app-tsconfig",
-  "glint": {
-    "environment": ["ember-loose", "ember-template-imports"]
-  },
   "include": ["src/**/*", "tests/**/*", "unpublished-development-types/**/*"],
   "exclude": ["tests/react/**/*", "node_modules/**/*"],
   "compilerOptions": {
